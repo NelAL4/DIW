@@ -1,0 +1,144 @@
+/*------------------------GENERAL------------------------*/
+body {
+    font-family: sans-serif;
+    margin: 0;
+    min-height: 97.5dvh;
+    display: flex;
+    flex-direction: column;
+}
+a {
+    text-decoration: none;
+}
+
+/*------------------------CABECERA------------------------*/
+.cabecera{
+    padding: 1.5rem;
+    justify-items: center;
+    background-color: #333;
+    font-size: x-large;
+}
+.cabecera h1 span{
+    color: #09c;  }
+.cabecera h1{
+    color: beige;
+}
+
+/*------------------------CUERPO------------------------*/
+.cuerpo{
+    flex:1; /*Ocupa el hueco libre de su padre "body": cabecera usa lo que necesita y el resto el cuerpo*/
+    display: grid;
+    grid-template-columns:20% 1fr; /*flex direction: column; == grid-template-columns;*/ /*1º elemento: 20% --- 2º:lo que sobre*/
+    margin: 0;
+    align-items: start;
+}
+
+/*------------------------MENÚ LATERAL------------------------*/
+.lateral{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    background-color: #333;
+    gap: 1rem;
+}
+.seccionLateral{
+    height: 5rem;
+    display: flex;
+    align-items: center;
+}
+.seccionLateral a{  
+    color: beige;
+    font-size: x-large;
+}
+.seccionLateral a:hover {
+    color: #ff8800;
+}
+.returneador{
+        margin-bottom: 15px;
+    margin-top: auto;
+}
+
+/*------------------------RESTO DEL CUERPO------------------------*/
+.contenidoPrincipal{
+    padding-left:3%;
+    padding-right: 3%;
+}
+
+
+/*------------------------FORMATO DE TEXTOS------------------------*/
+.tituloSeccion{
+    display: flex;
+    align-items: center;
+}
+.inicialAzul::first-letter{
+    color:#09c;
+}
+.foto{
+    margin-right: 2%;
+    width: 10%;
+    height: auto;
+}
+
+/*------------------------FORMATOS DE BOTONES------------------------*/
+.boton{
+    background-color: #09c;
+    border: none;
+    border-radius: 7px;
+    padding: 0.8rem 1.5rem;
+    font-weight:900;
+    color: #fff;
+    cursor: pointer; /*cambia el cursor al pasar por encima*/
+}
+.descargar{
+    margin-bottom: 15px;
+    margin-top: auto;
+}
+.aprovechar{
+    background-color: red;
+    margin-bottom: 15px;
+    margin-top: auto;
+}
+
+/*------------------------APPS.HTML------------------------*/
+.apps{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+.card{
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(212, 228, 247);
+    padding-left: 3%;
+    padding-right: 3%;
+    border-radius: 10px;
+}
+
+/*------------------------OFERTAS.HTML------------------------*/
+.oferta{
+    background-color: yellow;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+
+
+/*------------------------CONTACTO.HTML------------------------*/
+.formulario-contacto{
+    display:grid;
+    gap:1.5rem;
+
+}
+.campo-form{
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    padding-right: 3%;
+    
+}
+.input-texto{
+    min-height: 25px;
+    border-radius: 5px;
+    border: none;
+    background-color: rgb(212, 228, 247);
+}

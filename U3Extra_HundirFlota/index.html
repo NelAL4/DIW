@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hundir la flota</title>
+<style>
+  table { border-collapse: collapse; }
+  td { border: 1px solid black; width: 30px; height: 30px; text-align: center; }
+  td:hover { background: rgb(255, 116, 23); }      /* CSS 1: hover */
+  td.agua  { background: rgb(161, 151, 151); }        /* CSS 2: agua */
+  td.barco { background: rgb(161, 151, 151); }         /* CSS 2: barco */
+</style>
+</head>
+<body>
+
+<button onclick="resetear()">Reset</button>
+<div id="zona"></div>
+
+<script>
+// ---------- preguntar datos (mínimo 10) ----------
+var ancho = 0, alto = 0, barcos = 0;
+while (ancho < 10) ancho = parseInt(prompt("Ancho (mín. 10):"));
+while (alto < 10) alto = parseInt(prompt("Alto (mín. 10):"));
+while (barcos < 10) barcos = parseInt(prompt("Barcos (mín. 10):"));
+
+var total = ancho * alto;
+var encontrados = 0;
+
+// ---------- 4. Array de números aleatorios sin repetir ----------
+var array = [];
+while (array.length < barcos) {
+  var n = Math.floor(Math.random() * total);   // de 0 al total-1
+  if (array.indexOf(n) == -1) {                // si no está -> lo meto
+    array.push(n);
+  }
+}
+console.log(array);
+
+// ---------- 1, 2, 3, CSS 2: crear tabla con id, numero y clase ----------
+var html = "<table>";
+var num = 0;
+for (var i = 0; i < alto; i++) {
+  html += "<tr>";
+  for (var j = 0; j < ancho; j++) {
+    var clase = (array.indexOf(num) != -1) ? "barco" : "agua";
+    html += '<td id="celda' + num + '" numero="' + num + '" class="' + clase + '">' + num + '</td>';
+    num++;
+  }
+  html += "</tr>";
+}
+html += "</table>";
+document.getElementById("zona").innerHTML = html;
+
+// ---------- 5. Evento en cada celda ----------
+var celdas = document.getElementsByTagName("td");
+for (var k = 0; k < celdas.length; k++) {
+  celdas[k].addEventListener("click", pulsar);
+}
+
+function pulsar() {
+  var n = parseInt(this.getAttribute("numero"));
+  if (this.innerHTML != n) return;             // ya pulsada, no hago nada
+  if (array.indexOf(n) != -1) {
+    this.innerHTML = "Ba";
+    this.style.background = "brown";
+    encontrados++;
+    // ---------- Parte secundaria 2: contar barcos ----------
+    if (encontrados == barcos) {
+      alert("Se terminó la partida");
+    }
+  } else {
+    this.innerHTML = "Ag";
+    this.style.background = "skyblue";
+  }
+}
+
+// ---------- 6. Botón reset ----------
+function resetear() {
+  for (var k = 0; k < celdas.length; k++) {
+    celdas[k].innerHTML = celdas[k].getAttribute("numero");
+    celdas[k].style.background = "";
+  }
+  encontrados = 0;
+}
+</script>
+
+</body>
+</html>

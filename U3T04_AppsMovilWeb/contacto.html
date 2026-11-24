@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="cabecera" id="arriba">
+        <h1>Small <span>Hollow</span> Store</h1>
+        <p></p>
+    </header>
+    <main class="cuerpo">
+        <aside class="lateral">
+            <section class="seccionLateral"><a href="index.html">Principal</a></section>
+            <section class="seccionLateral"><a href="apps.html">Apps</a></section>
+            <section class="seccionLateral"><a href="ofertas.html">Ofertas</a></section>
+            <section class="seccionLateral"><a href="contacto.html">Contactos</a></section>
+            <section class="seccionLateral returneador"><a href="#arriba">Inicio</a></section>
+        </aside>
+        <section class="contenidoPrincipal">
+            <h1 class="inicialAzul">Contacto </h1>
+            <p style="color: gray;">:focus viene por defecto asi que no lo añado</p>
+            <form class="formulario-contacto">
+                <section class="campo-form">
+                    <label>Nombre</label>
+                    <input type="text" name="nombre" id="Nombre" class="input-texto" required>
+                </section>
+                <section class="campo-form">
+                    <label>Correo electrónico</label>
+                    <input type="email" name="correo" id="correo" class="input-texto" required>
+                </section>
+                <section class="campo-form">
+                    <label>Mensaje</label>
+                    <textarea name="mensaje" id="mensaje" class="input-texto" rows="5" placeholder="Escribe tu mensaje..."></textarea>
+                </section>
+                <section class="campo-form">
+                    <button type="submit" class="boton descargar">ENVIAR</button>
+                </section>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
